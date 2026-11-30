@@ -1,0 +1,10 @@
+services:
+  bolo-khata:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Optional. Leave empty and the app still works fully with its built-in parser.
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-flash-latest}
+    restart: unless-stopped

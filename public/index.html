@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8F1D1D">
+  <meta name="description" content="Bolo Khata: a voice-first credit ledger for Indian kirana shops. Speak in Hindi, Hinglish or English.">
+  <title>बोलो खाता | Bolo Khata</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238F1D1D'/%3E%3Crect x='14' y='12' width='36' height='40' rx='3' fill='%23FFF6D6'/%3E%3Cpath d='M20 22h24M20 30h24M20 38h16' stroke='%231E2A5E' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/kalam-devanagari-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="desk">
+    <!-- The red cover: only visible beside the page on wide screens -->
+    <aside class="cover" aria-hidden="true">
+      <div class="cover-inner">
+        <p class="cover-title">बोलो खाता</p>
+        <p class="cover-tag" data-t="coverTag"></p>
+        <p class="cover-note" data-t="coverNote"></p>
+        <p class="cover-key" data-t="coverKey"></p>
+      </div>
+    </aside>
+
+    <main class="page" id="page">
+      <header class="topbar">
+        <div class="shop">
+          <span class="brand">बोलो खाता</span>
+          <span class="shop-name" id="shopName"></span>
+        </div>
+        <div class="top-actions">
+          <div class="lang" role="group" aria-label="Language / भाषा">
+            <button type="button" class="lang-btn" data-lang="hi" aria-pressed="true">हिं</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="icon-btn" id="settingsBtn" data-t-label="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="banner" id="banner" role="alert" hidden>
+        <p id="bannerText"></p>
+        <button type="button" class="btn-small" id="bannerAction" hidden></button>
+      </div>
+
+      <section class="totals" aria-labelledby="outLabel">
+        <p class="totals-label" id="outLabel" data-t="outstanding"></p>
+        <p class="totals-big ink" id="totalOut">₹0</p>
+        <div class="today">
+          <p><span data-t="todayCredit"></span> <strong class="red ink" id="todayCredit">₹0</strong></p>
+          <p><span data-t="todayPaid"></span> <strong class="green ink" id="todayPaid">₹0</strong></p>
+        </div>
+      </section>
+
+      <section class="ledger-wrap" aria-labelledby="ledgerHead">
+        <h2 class="sr-only" id="ledgerHead" data-t="ledgerTitle"></h2>
+        <div class="ledger-head" aria-hidden="true">
+          <span data-t="colCustomer"></span>
+          <span data-t="colBalance"></span>
+        </div>
+        <ul class="ledger" id="ledger"></ul>
+        <p class="empty" id="empty" hidden data-t="empty"></p>
+      </section>
+
+      <footer class="dock">
+        <!-- Confirmation slip: appears after a spoken entry -->
+        <section class="slip" id="slip" hidden aria-live="polite">
+          <div class="slip-top">
+            <span class="badge" id="slipBadge"></span>
+            <span class="tag-new" id="slipNew" hidden data-t="newCustomer"></span>
+          </div>
+          <p class="slip-name ink" id="slipName"></p>
+          <p class="slip-amount ink" id="slipAmount"></p>
+          <p class="slip-note" id="slipNote" hidden></p>
+          <p class="slip-q" id="slipQ"></p>
+          <div class="slip-choices" id="slipChoices">
+            <button type="button" class="btn btn-primary" id="yesBtn" data-t="confirmYes"></button>
+            <button type="button" class="btn btn-ghost" id="noBtn" data-t="confirmNo"></button>
+          </div>
+          <div class="slip-choices" id="typeChoices" hidden>
+            <button type="button" class="btn btn-credit" id="pickCredit" data-t="pickCredit"></button>
+            <button type="button" class="btn btn-payment" id="pickPayment" data-t="pickPayment"></button>
+          </div>
+          <p class="slip-hint" id="slipHint" data-t="confirmHint"></p>
+        </section>
+
+        <div class="toast" id="toast" role="status" hidden>
+          <span id="toastText"></span>
+          <button type="button" class="toast-btn" id="toastUndo" data-t="undo"></button>
+        </div>
+
+        <div class="tries" id="tries">
+          <p class="tries-label" id="triesLabel" data-t="trySaying"></p>
+          <div class="chips" id="chips"></div>
+        </div>
+        <p class="heard ink" id="heard" aria-live="polite"></p>
+        <div class="dock-row">
+          <button type="button" class="icon-btn on-red" id="typeToggle" data-t-label="typeInstead" aria-expanded="false" aria-controls="typeForm">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+          </button>
+          <button type="button" class="mic" id="mic" data-state="idle" data-t-label="tapToSpeak">
+            <span class="mic-ring" aria-hidden="true"></span>
+            <svg class="i-mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+            <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+            <svg class="i-speak" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          </button>
+          <span class="dock-spacer" aria-hidden="true"></span>
+        </div>
+        <p class="status" id="status" aria-live="polite"></p>
+        <form class="type-form" id="typeForm" hidden>
+          <label class="sr-only" for="typeInput" data-t="typeInstead"></label>
+          <input id="typeInput" type="text" autocomplete="off" enterkeyhint="send">
+          <button type="submit" class="btn btn-small-primary" data-t="enter"></button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Customer page -->
+  <dialog class="sheet" id="custSheet" aria-labelledby="custName">
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title ink" id="custName"></h2>
+        <p class="sheet-sub" id="custBal"></p>
+      </div>
+      <button type="button" class="icon-btn" id="custClose" data-t-label="close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="remind">
+      <label for="custPhone" data-t="phone"></label>
+      <div class="remind-row">
+        <input id="custPhone" type="tel" inputmode="numeric" maxlength="10" autocomplete="off">
+        <a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20Z"/><path d="M9 9.5c.3 2 2.3 4.4 5.5 5l1-1.2-1.6-.9-.8.7c-.9-.4-1.8-1.3-2.2-2.2l.7-.8-.9-1.6L9 9.5Z"/></svg>
+          <span data-t="remindBtn"></span>
+        </a>
+      </div>
+    </div>
+    <table class="entries">
+      <thead>
+        <tr><th scope="col" data-t="colDate"></th><th scope="col" data-t="colDetails"></th><th scope="col" class="num" data-t="credit"></th><th scope="col" class="num" data-t="payment"></th></tr>
+      </thead>
+      <tbody id="custEntries"></tbody>
+    </table>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog class="sheet" id="setSheet" aria-labelledby="setTitle">
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="setTitle" data-t="settings"></h2>
+      <button type="button" class="icon-btn" id="setClose" data-t-label="close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="field">
+      <label for="shopInput" data-t="shopNameLabel"></label>
+      <input id="shopInput" type="text" maxlength="40">
+    </div>
+    <div class="field">
+      <p class="field-label" data-t="smartTitle"></p>
+      <p class="ai-status" id="aiStatus"></p>
+    </div>
+    <div class="field">
+      <p class="field-label" data-t="privacyTitle"></p>
+      <p class="muted" data-t="privacyBody"></p>
+    </div>
+    <div class="set-actions">
+      <button type="button" class="btn btn-ghost" id="demoBtn" data-t="resetDemo"></button>
+      <button type="button" class="btn btn-danger" id="clearBtn" data-t="clearAll"></button>
+    </div>
+  </dialog>
+
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
