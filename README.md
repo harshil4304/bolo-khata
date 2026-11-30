@@ -7,6 +7,8 @@ The shopkeeper speaks, and the khata writes itself, in Hindi, Hinglish or Englis
 
 Theme: **Livelihoods and small business**
 
+**Live demo:** https://bolo-khata-seven.vercel.app (open in Google Chrome and allow the microphone)
+
 ---
 
 ## Run it (one command)
